@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8eee9"><meta name="description" content="Sebuah hadiah ulang tahun pribadi.">
+  <title>For You — A Little Birthday Journey</title><link rel="stylesheet" href="styles.css">
+</head>
+<body class="gift-page">
+  <div class="grain"></div>
+  <main>
+    <section class="gate screen" id="gate">
+      <div class="gate-card">
+        <p class="eyebrow">A LITTLE SOMETHING, JUST FOR YOU</p>
+        <div class="gate-flower">✿</div><h1>A little world<br><em>made for you.</em></h1>
+        <p class="muted">Ada sesuatu yang ingin dirayakan hari ini.</p>
+        <form id="unlock-form" class="pass-form"><label for="passcode">ENTER YOUR SECRET CODE</label><input id="passcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" required><button class="btn btn-dark" type="submit">Open your gift <span>↗</span></button><p id="gate-error" class="error" aria-live="polite"></p></form>
+        <span class="tiny-note">A private birthday surprise</span>
+      </div>
+    </section>
+
+    <section id="journey" class="hidden">
+      <header class="topline"><span>MADE WITH LOVE</span><span>A DAY TO CELEBRATE YOU</span></header>
+      <section class="hero section reveal"><p class="eyebrow">TODAY IS YOUR DAY</p><h1>To the girl<br>who deserves <em>the world.</em></h1><p class="hero-sub">Hari ini, biarkan dirimu menjadi alasan dari segala hal yang indah.</p><div class="scroll-cue">SCROLL TO UNWRAP <span>↓</span></div></section>
+      <section class="cake-section section reveal"><p class="eyebrow">MAKE A WISH</p><h2>A little wish<br>for your new chapter.</h2><div class="cake-wrap"><div class="candle-flame" id="flame"></div><div class="candle"></div><div class="cake-top"></div><div class="cake-body"></div><div class="cake-plate"></div></div><button class="btn btn-outline" id="blow-btn">Press and hold to blow the candle</button><p class="muted small" id="cake-hint">Tutup matamu, buat satu harapan.</p><button class="text-button hidden" id="after-cake">Continue the journey →</button></section>
+      <section class="wish-section section reveal"><p class="eyebrow">A FEW LITTLE WISHES</p><h2>Choose what<br>your heart <em>wants.</em></h2><p class="muted">Empat pilihan kecil yang sudah disiapkan untukmu.</p><div class="wish-grid" id="wish-grid"></div></section>
+      <section class="gallery-section section reveal"><p class="eyebrow">MOMENTS, LIKE LITTLE STARS</p><h2>A gallery of<br><em>you being you.</em></h2><div class="heart-gallery" id="heart-gallery"></div><p class="gallery-caption" id="gallery-caption">Kamu pantas dirayakan. Dari dulu, kamu selalu punya cara sendiri untuk terlihat indah.</p></section>
+      <section class="letter-section section reveal"><p class="eyebrow">A LETTER FOR YOU</p><h2>Some words<br>from <em>me to you.</em></h2><article class="letter-paper"><p class="letter-date" id="letter-date">A NOTE, JUST FOR YOU</p><div id="letter-text" class="letter-text">Surat untukmu akan hadir di sini.</div><p class="letter-sign" id="letter-sign">— with love</p></article></section>
+      <section class="special-section section reveal"><p class="eyebrow">ONE MORE THING</p><h2>My favorite<br>kind of <em>wonder.</em></h2><div class="special-photo" id="special-photo"><span>Your special photo will appear here</span></div><p id="special-caption" class="special-caption"></p></section>
+      <section class="closing-section section reveal"><p class="eyebrow">BEFORE YOU GO</p><h2>Three little<br><em>things to remember.</em></h2><div class="closing-list"><article><span>01</span><p id="closing-one">One little thing about you.</p></article><article><span>02</span><p id="closing-two">One wish from me to you.</p></article><article><span>03</span><p id="closing-three">One reason you deserve to be celebrated.</p></article></div><p class="final-line">May life be gentle with you.<br><em>Happy birthday.</em></p><span class="tiny-note">THE END, OR JUST ANOTHER BEGINNING</span></section>
+      <footer class="footer">MADE FOR YOU, WITH CARE ✿</footer>
+    </section>
+  </main>
+  <audio id="background-music" loop></audio>
+  <script type="module" src="gift.js"></script>
+</body></html>
