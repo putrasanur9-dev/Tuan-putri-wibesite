@@ -16,22 +16,4 @@ function renderFileList(){$('photo-list').innerHTML=content.photos.map((p,i)=>`<
 $('content-form').addEventListener('submit',async e=>{e.preventDefault();$('save-status').textContent='Saving…';content.wishes=['wish1','wish2','wish3','wish4'].map(id=>$(id).value.trim());content.letter=$('letter').value;content.signature=$('signature').value;content.specialCaption=$('special-caption-input').value;content.closing=[$('closing1').value,$('closing2').value,$('closing3').value];content.galleryCaption=$('gallery-caption-input').value;const {error}=await supabase.from('gift_site_content').upsert({id:true,content,updated_at:new Date().toISOString()},{onConflict:'id'});$('save-status').textContent=error?'Save failed: '+error.message:'Saved successfully. Your gift content is updated.';});
 const {data:{session}}=await supabase.auth.getSession();if(session){loginPanel.classList.add('hidden');editorPanel.classList.remove('hidden');await loadContent();}
 
-$('forgot-password').addEventListener('click', async () => {
-  const email = $('email').value.trim();
-  const status = $('recovery-status');
 
-  if (!email) {
-    status.textContent = 'Masukkan email akun editor terlebih dahulu.';
-    return;
-  }
-
-  status.textContent = 'Mengirim email pemulihan...';
-
-  const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin + '/reset-password.html'
-  });
-
-  status.textContent = error
-    ? 'Gagal mengirim: ' + error.message
-    : 'Email pemulihan berhasil dikirim. Periksa kotak masuk email.';
-});
